@@ -1,0 +1,63 @@
+# requirements.txt
+# tungsten-title — last updated god knows when
+# Fatima keep telling me to pin everything. fine. FINE.
+# TODO: split into requirements-dev.txt at some point (said this in january)
+
+# --- core ---
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+python-dotenv==1.0.1
+httpx==0.27.0
+sqlalchemy==2.0.30
+alembic==1.13.1
+psycopg2-binary==2.9.9
+redis==5.0.4
+celery==5.4.0
+
+# --- auth / crypto ---
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+cryptography==42.0.7
+
+# --- geo / mineral stuff ---
+shapely==2.0.4
+pyproj==3.6.1
+geopandas==0.14.4
+fiona==1.9.6
+# rasterio was here but broke everything on m1, ask Henrik
+
+# --- document parsing (title chain PDFs are a nightmare) ---
+pdfplumber==0.11.0
+python-docx==1.1.2
+pytesseract==0.3.13
+Pillow==10.3.0
+
+# --- "ML pipeline" that does absolutely nothing yet ---
+# CR-2291: remove these before v1 launch (lol)
+tensorflow==2.16.1
+torch==2.3.0
+torchvision==0.18.0
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.4.2
+# these are for the "intelligent chain inference" module
+# which I have not started
+# не трогай пока
+
+# --- misc ---
+arrow==1.3.1
+structlog==24.1.0
+tenacity==8.3.0
+rich==13.7.1
+typer==0.12.3
+boto3==1.34.101
+stripe==9.9.0
+
+# --- dev / test (yeah i know they should be separate) ---
+pytest==8.2.0
+pytest-asyncio==0.23.6
+httpx==0.27.0
+black==24.4.2
+ruff==0.4.4
+mypy==1.10.0

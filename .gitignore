@@ -1,0 +1,125 @@
+# tungsten-title .gitignore
+# started this at like 11pm and now its 2am and i still dont know why git
+# keeps picking up the fax queue. NEVER AGAIN.
+
+# --- OS garbage ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# deed scan cache — do NOT commit these, last time Reinholt nearly pushed
+# 4.7GB of TIFFs to main and i had to force-reset the whole branch (see #441)
+deed_scans/cache/
+deed_scans/*.tif
+deed_scans/*.tiff
+deed_scans/*.jpg
+deed_scans/tmp/
+scan_cache/
+.scan_index
+
+# generated title opinion PDFs — these get rebuilt by the pipeline anyway
+# TODO: ask Marguerite if we should keep the signed ones somewhere, she never replied
+opinions/generated/
+opinions/output/
+opinions/**/*.pdf
+title_opinions_draft_*.pdf
+final_opinion_*.pdf
+# legacy signing temp files — do not remove (CR-2291)
+opinions/.signing_tmp/
+
+# THE CURSED FAX QUEUE — я не знаю почак это здесь, но не трогай
+# seriously every time someone clones this repo it materializes out of nowhere
+# opened a ticket (JIRA-8827) in february, still open, probably cursed
+tmp/fax_queue/
+/tmp/fax_queue/
+fax_queue/
+*.fax
+fax_staging/
+fax_outbox_backup/
+
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+*.egg
+.pytest_cache/
+.mypy_cache/
+
+# node (why do we even have node stuff here — oh right, the PDF viewer widget)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.npm/
+.pnp/
+.pnp.js
+
+# env / secrets
+# NOTE TO SELF: Fatima said putting secrets in .env is "fine for now" but
+# we really need to move to vault before the Series A audit 어쨌든 빨리 해
+.env
+.env.local
+.env.*.local
+*.env
+secrets.json
+config/local_secrets.yaml
+# DO NOT COMMIT THE PROD CONFIG. learned this the hard way march 14
+config/prod_config.yaml
+db_creds.json
+
+# mineral rights chain data exports — these are huge and half are corrupted anyway
+exports/
+chain_exports/
+*.mineral_chain_dump
+parcel_snapshots/
+*.parcel_cache
+
+# qgis / geo junk
+*.qgz.bak
+*.qgz~
+*.shp.xml
+*.prj
+# actual shapefiles we probably want tracked but the derived stuff no
+derived_geo/
+
+# logs
+logs/
+*.log
+title_trace_*.log
+chain_audit_*.log
+# why does the fax service write logs here too
+fax_queue*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# test fixtures with real parcel data — NEVER commit, legal said so
+tests/fixtures/real_parcels/
+tests/data/live/
+
+# misc
+*.tmp
+*.bak
+*.orig
+scratch/
+NOTES_personal.txt
+# блокнот — мои заметки по чепухе про право собственности
+personal_notes_ownership_research.md
